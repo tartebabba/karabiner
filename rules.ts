@@ -84,7 +84,8 @@ const rules: KarabinerRules[] = [
       d: app("Discord"),
       f: app("Firefox"),
       g: app("Google Chrome"),
-      i: app("iTerm"),
+      h: app("Herdr"),
+      i: app("Ghostty"),
       l: app("Obsidian"),
       n: app("Obsidian"),
       p: app("Spotify"),
@@ -343,6 +344,21 @@ fs.writeFileSync(
           complex_modifications: {
             rules,
           },
+          virtual_hid_keyboard: { keyboard_type_v2: "ansi" },
+          devices: [
+            // Logitech MX Keys Mac over Bluetooth reports as keyboard + pointing
+            // device, which Karabiner ignores by default. Without this the
+            // Hyper key does nothing on it.
+            {
+              identifiers: {
+                is_keyboard: true,
+                is_pointing_device: true,
+                vendor_id: 1133,
+                product_id: 45921,
+              },
+              ignore: false,
+            },
+          ],
         },
       ],
     },
